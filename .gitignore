@@ -1,0 +1,50 @@
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Build and coverage outputs
+build/
+**/build/
+dist/
+**/dist/
+coverage/
+**/coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Runtime and caches
+*.pid
+*.seed
+*.pid.lock
+.cache/
+**/.cache/
+.tmp/
+**/.tmp/
+tmp/
+**/tmp/
+
+# Test artifacts
+.nyc_output/
+
+# Optional docker/local data folders
+mongo/data/

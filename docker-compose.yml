@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - food-service
+      - order-service
+      - payment-service
+
+  food-service:
+    build:
+      context: ./food-service
+    ports:
+      - "5001:5001"
+    environment:
+      - PORT=5001
+    volumes:
+      - ./food-service:/app
+      - /app/node_modules
+
+  order-service:
+    build:
+      context: ./order-service
+    ports:
+      - "5002:5002"
+    environment:
+      - PORT=5002
+
+  payment-service:
+    build:
+      context: ./payment-service
+    ports:
+      - "5003:5003"
+    environment:
+      - PORT=5003
+
+  mongo:
+    image: mongo:7
+    container_name: food-ordering-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
