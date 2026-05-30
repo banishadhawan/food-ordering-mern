@@ -47,7 +47,6 @@ services:
 
   mongo:
     image: mongo:7
-    container_name: food-ordering-mongo
     ports:
       - "27017:27017"
       - "27018:27017"
