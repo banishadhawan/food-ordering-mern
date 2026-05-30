@@ -34,6 +34,7 @@ services:
       - "5002:5002"
     environment:
       - PORT=5002
+      - MONGO_URI=mongodb://mongo:27017/devopsdb
 
   payment-service:
     build:
@@ -42,12 +43,14 @@ services:
       - "5003:5003"
     environment:
       - PORT=5003
+      - MONGO_URI=mongodb://mongo:27017/devopsdb
 
   mongo:
     image: mongo:7
     container_name: food-ordering-mongo
     ports:
       - "27017:27017"
+      - "27018:27017"
     volumes:
       - mongo_data:/data/db
 

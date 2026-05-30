@@ -405,6 +405,7 @@ function App() {
           orderId: targetOrder.orderId,
           amount: targetOrder.total,
           customerName: targetOrder.customerName,
+          items: targetOrder.items,
         }),
       });
 
@@ -430,7 +431,8 @@ function App() {
     <>
       <nav className="top-nav">
         <div className="nav-brand">
-          🍔 FoodieFlow
+          <i className="fa-solid fa-utensils" aria-hidden="true" />
+          <span style={{ marginLeft: 6 }}>FoodieFlow</span>
         </div>
         <button className="cart-toggle-btn" onClick={() => setIsCartOpen(!isCartOpen)}>
           <span>Cart</span>
